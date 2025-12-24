@@ -1,11 +1,10 @@
 const express = require('express');
 const app = express();
-const PORT = 8000;
-
+require('dotenv').config();
+const PORT = process.env.PORT;
 const db = require('./db');
 const Person = require('./models/person');
 const menu = require('./models/menu');
-
 // middleware
 app.use(express.json());
 
@@ -14,22 +13,10 @@ app.get('/', (req, res) => {
     res.send("hello welcome to my channel");
 });
 
-// ================= MENU ROUTES =================
-
-// add menu
-
-
-// get all menu
-
-
-// get menu by taste
-
-
 // ================= PERSON ROUTES =================
 
 const personRouter = require('./routes/personRoutes');
 app.use('/person', personRouter);
-
 
 const menuitemRouter = require('./routes/menuitemRoutes')
 app.use('/menu',menuitemRouter);
